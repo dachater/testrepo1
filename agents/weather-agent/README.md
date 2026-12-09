@@ -63,12 +63,14 @@ The `[step]` lines are the agent loop made visible. Claude chose to call the too
 
 In `ask_agent()`:
 
-1. Send the conversation, the system prompt and the tool list to Claude (`client.beta.messages.create`).
+1. Send the conversation, the system prompt and the tool list to Claude (`client.messages.create`).
 2. If `stop_reason` is `"tool_use"`, Claude wants a tool. Run each requested tool, put the results in `tool_result` blocks, add them to the conversation and go round again.
 3. Anything else means Claude has finished, so return its text.
 4. `MAX_STEPS` stops a runaway loop.
 
-Two small extras you'll spot in the code: `effort: "low"` tells Claude this is a simple job (faster and cheaper), and `fallbacks: "default"` means that if a request is ever declined for safety reasons, it is retried on a suitable fallback model rather than simply failing.
+The agent uses **Claude Haiku 5.5** (`MODEL` at the top of the file), Anthropic's fastest and lowest-cost model, which is plenty for a simple weather lookup. `effort: "low"` tells it this is a simple job. Try swapping in `claude-sonnet-5-5` or `claude-opus-5-5` and compare the answers. They are slower and cost more per question.
+
+If Claude ever declines a request for safety reasons, `stop_reason` is `"refusal"` and the agent says it can't help.
 
 ## Try it yourself
 

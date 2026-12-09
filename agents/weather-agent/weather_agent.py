@@ -20,7 +20,7 @@ from pathlib import Path
 
 import anthropic
 
-MODEL = "claude-opus-5-5"
+MODEL = "claude-haiku-5-5"  # fast and low-cost; fine for a simple tool like this
 MAX_STEPS = 10  # safety limit so the loop can never run forever
 
 SYSTEM_PROMPT = (
@@ -115,17 +115,13 @@ def ask_agent(client: anthropic.Anthropic, question: str) -> str:
     messages = [{"role": "user", "content": question}]
 
     for step in range(1, MAX_STEPS + 1):
-        response = client.beta.messages.create(
+        response = client.messages.create(
             model=MODEL,
             max_tokens=16000,
             system=SYSTEM_PROMPT,
             tools=TOOLS,
             messages=messages,
             output_config={"effort": "low"},  # simple task, so keep it quick and cheap
-            # If Claude declines a request for safety reasons, quietly retry it
-            # on a suitable fallback model instead of just stopping.
-            betas=["server-side-fallback-2026-07-01"],
-            fallbacks="default",
         )
         # Keep Claude's whole reply (including any tool requests) in the history.
         messages.append({"role": "assistant", "content": response.content})
