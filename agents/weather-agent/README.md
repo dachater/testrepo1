@@ -38,7 +38,7 @@ The weather comes from [Open-Meteo](https://open-meteo.com), which is free and n
 2. Say: *"Set up and run the weather agent in agents/weather-agent. Ask it whether I need a coat in Edinburgh today."*
 3. Claude will create the Python environment, install the library and run
    `python weather_agent.py "Do I need a coat in Edinburgh today?"` for you.
-   If it needs your key, paste it into a file called `api_key.txt` in this folder first (one line, nothing else).
+   The agent finds your key automatically if you saved it as `ANTHROPIC_API_KEY` in your Local environment's **Environment variables**, as the course shows. Otherwise, paste it into a file called `api_key.txt` in this folder first (one line, nothing else).
 
 ### Option B: double-click
 
